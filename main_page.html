@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TECHLEONS 2026 | Enter Hawkins</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <audio id="thunder-sfx" src="assets/thunder.mp3"></audio>
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="logo">TL '26</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="photos.html">Committee</a></li>
+            <li><a href="magazine.html">Magazine</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero-content">
+        <h1 class="stranger-title">TECHLEONS <br> 2026</h1>
+        <p style="letter-spacing: 5px; margin-bottom: 40px; color: #888; font-weight: bold;">CHRIST UNIVERSITY PRESENTS</p>
+        <button onclick="enterHawkins()" class="neon-btn">OPEN THE GATE</button>
+    </div>
+
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#ff0909" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "out_mode": "out" }
+            },
+            "interactivity": { "events": { "onhover": { "enable": false } } }
+        });
+
+        function enterHawkins() {
+            const thunder = document.getElementById('thunder-sfx');
+            if(thunder) thunder.play();
+            document.body.style.backgroundColor = '#fff'; // Flash Effect
+            setTimeout(() => { document.body.style.backgroundColor = '#050505'; }, 100);
+            setTimeout(() => { window.location.href = "events.html"; }, 1500);
+        }
+    </script>
+</body>
+</html>
