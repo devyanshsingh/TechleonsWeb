@@ -1,0 +1,135 @@
+/* --- 1. FONTS & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Creepster&family=Roboto+Mono:wght@400;700&family=Permanent+Marker&display=swap');
+
+:root {
+    --red: #ff0909;
+    --blue: #00f3ff;
+    --bg: #050505;
+    --glass: rgba(10, 10, 10, 0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: var(--bg); 
+    color: #e0e0e0; 
+    font-family: 'Roboto Mono', monospace; 
+    overflow-x: hidden;
+    cursor: crosshair; /* Custom Cursor */
+}
+
+/* --- 2. CRT TV SCANLINES (The Retro Filter) --- */
+body::before {
+    content: " "; display: block; position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999; background-size: 100% 2px, 3px 100%; pointer-events: none;
+}
+
+/* --- 3. NAVBAR --- */
+.navbar {
+    position: sticky; top: 0; z-index: 1000;
+    display: flex; justify-content: space-between; padding: 15px 50px;
+    background: var(--glass); border-bottom: 1px solid #333;
+    backdrop-filter: blur(5px);
+}
+.logo { font-family: 'Creepster'; color: var(--red); font-size: 2rem; text-shadow: 0 0 5px var(--red); }
+.nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
+.nav-links a { 
+    color: #aaa; text-decoration: none; text-transform: uppercase; 
+    font-weight: bold; font-size: 0.9rem; transition: 0.3s; 
+}
+.nav-links a:hover, .nav-links a.active { color: white; text-shadow: 0 0 10px var(--red); }
+
+/* --- 4. INDEX PAGE (HERO) --- */
+#particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+.hero-content {
+    height: 90vh; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; text-align: center;
+}
+.stranger-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 6rem;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--red);
+    text-shadow: 0 0 30px var(--red);
+    margin-bottom: 20px;
+    line-height: 1;
+    animation: pulseRed 3s infinite alternate;
+}
+.neon-btn {
+    padding: 15px 40px; background: transparent; 
+    border: 2px solid var(--red); color: var(--red);
+    font-family: 'Roboto Mono'; font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 0 15px var(--red); transition: 0.3s;
+}
+.neon-btn:hover { background: var(--red); color: black; box-shadow: 0 0 40px var(--red); }
+
+/* --- 5. EVENTS (SPLIT LAYOUT) --- */
+.split-layout { display: flex; flex-wrap: wrap; height: 85vh; padding: 20px; gap: 20px; }
+.panel { flex: 1; padding: 20px; background: rgba(20,20,20,0.4); border: 1px solid #333; overflow-y: auto; }
+.tech-panel { border-top: 3px solid var(--blue); }
+.non-tech-panel { border-top: 3px solid var(--red); }
+
+.panel h3 { font-family: 'Creepster'; font-size: 2rem; margin-bottom: 20px; text-align: center; }
+.glow-blue { color: var(--blue); text-shadow: 0 0 10px var(--blue); }
+.glow-red { color: var(--red); text-shadow: 0 0 10px var(--red); }
+
+.card { 
+    background: #000; padding: 20px; margin-bottom: 15px; 
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 3px solid #555; transition: 0.3s;
+}
+.tech-card:hover { border-left-color: var(--blue); box-shadow: -5px 0 15px rgba(0, 243, 255, 0.2); }
+.non-tech-card:hover { border-left-color: var(--red); box-shadow: -5px 0 15px rgba(255, 9, 9, 0.2); }
+
+.inspect-btn {
+    background: transparent; padding: 5px 15px; cursor: pointer; 
+    font-family: 'Roboto Mono'; font-weight: bold; border: 1px solid #555; color: #555;
+}
+.inspect-btn.blue:hover { border-color: var(--blue); color: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.inspect-btn.red:hover { border-color: var(--red); color: var(--red); box-shadow: 0 0 10px var(--red); }
+
+/* --- 6. COMMITTEE (POLAROIDS) --- */
+.darkroom-container { padding-top: 50px; text-align: center; overflow: hidden; min-height: 85vh; }
+.string-row { position: relative; width: 100%; height: 320px; display: flex; justify-content: center; margin-bottom: 20px; }
+.wire { position: absolute; top: 10px; left: 0; width: 100%; height: 2px; background: #888; z-index: 1; box-shadow: 0 5px 5px rgba(0,0,0,0.5); }
+
+.polaroid {
+    background: #fff; width: 200px; padding: 10px 10px 40px 10px; margin: 0 30px;
+    transform-origin: top center; position: relative; z-index: 2;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    animation: sway 4s infinite ease-in-out alternate;
+}
+.polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; box-shadow: 0 0 30px var(--red); cursor: pointer; }
+.polaroid img { width: 100%; height: 180px; object-fit: cover; filter: sepia(0.5) contrast(1.2); }
+.polaroid .details { font-family: 'Permanent Marker'; color: black; font-size: 1.2rem; margin-top: 10px; line-height: 1.2; }
+.clip { width: 15px; height: 35px; background: #444; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); z-index: 3; border-radius: 3px; }
+
+/* --- 7. MAGAZINE (THE ARCHIVES) --- */
+.mag-section {
+    display: flex; flex-direction: column; align-items: center; 
+    height: 85vh; padding-top: 20px;
+}
+.mag-title { font-family: 'Libre Baskerville'; font-size: 3.5rem; color: var(--red); margin-bottom: 10px; text-shadow: 0 0 20px var(--red); }
+.mag-subtitle { color: #666; letter-spacing: 4px; font-size: 0.8rem; margin-bottom: 40px; }
+
+.mag-cover-container {
+    perspective: 1000px; width: 350px; height: 500px;
+}
+.mag-cover {
+    width: 100%; height: 100%; background: #111;
+    border: 3px solid var(--red);
+    box-shadow: 0 0 20px var(--red), 0 0 40px var(--red), 0 0 80px rgba(255,0,0,0.4);
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+.mag-cover:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--red), 0 0 60px var(--red), 0 0 100px var(--red); }
+.mag-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ANIMATIONS */
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes pulseRed { 0% { text-shadow: 0 0 20px var(--red); opacity: 0.9; } 100% { text-shadow: 0 0 50px var(--red); opacity: 1; } }
